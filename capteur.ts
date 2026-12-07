@@ -1,5 +1,5 @@
-//% weight=90 color=#00aaff icon="\uf0eb" block="LAMPADAIRE AUTONOME" subcategory="Capteur"
-namespace capteur {
+// Même namespace que main.ts : les blocs sont dans le même menu "LAMPADAIRE AUTONOME"
+namespace rgbled {
 
     /**
      * Lit la luminosité avec le Grove Light Sensor v1.3 (sortie analogique).
@@ -7,6 +7,7 @@ namespace capteur {
      * @param pin broche analogique où est branché le capteur
      */
     //% block="CAPTEUR DE LUMINOSITE sur %pin"
+    //% subcategory="Capteur"
     //% pin.defl=AnalogPin.P0
     //% weight=90
     export function luminosite(pin: AnalogPin): number {
@@ -18,6 +19,7 @@ namespace capteur {
      * @param pin broche numérique où est branché le capteur PIR
      */
     //% block="CAPTEUR PIR sur %pin"
+    //% subcategory="Capteur"
     //% pin.defl=DigitalPin.P7
     //% weight=80
     export function pir(pin: DigitalPin): boolean {

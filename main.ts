@@ -1,4 +1,5 @@
-//% weight=100 color=#00aaff icon="\uf0eb" block="LAMPADAIRE AUTONOME" subcategory="Actionneur"
+//% weight=100 color=#00aaff icon="\uf0eb" block="LAMPADAIRE AUTONOME"
+//% subcategories='["Actionneur","Capteur"]'
 namespace rgbled {
 
     // Broches inversées par rapport à la version précédente
@@ -6,6 +7,7 @@ namespace rgbled {
     let clockPin: DigitalPin = DigitalPin.P1
 
     //% block="Configurer broches LED RGB CLOCK %clock DATA %data"
+    //% subcategory="Actionneur"
     export function configure(clock: DigitalPin, data: DigitalPin): void {
         clockPin = clock
         dataPin = data       
@@ -23,6 +25,7 @@ namespace rgbled {
     }
 
     //% block="Paramétrer LED RGB à R %r G %g B %b"
+    //% subcategory="Actionneur"
     //% r.min=0 r.max=255 g.min=0 g.max=255 b.min=0 b.max=255
     export function setColor(r: number, g: number, b: number): void {
 

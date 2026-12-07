@@ -20,7 +20,7 @@ namespace rgbled {
      */
     //% block="CAPTEUR PIR sur %pin"
     //% subcategory="Capteur"
-    //% pin.defl=DigitalPin.P7
+    //% pin.defl=DigitalPin.P8
     //% weight=80
     export function pir(pin: DigitalPin): boolean {
         return pins.digitalReadPin(pin) == 1

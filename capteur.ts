@@ -8,7 +8,7 @@ namespace rgbled {
      */
     //% block="CAPTEUR DE LUMINOSITE sur %pin"
     //% subcategory="Capteur"
-    //% pin.defl=AnalogPin.P2
+    //% pin.defl=AnalogPin.P0
     //% weight=90
     export function luminosite(pin: AnalogPin): number {
         return pins.analogReadPin(pin)
@@ -16,13 +16,15 @@ namespace rgbled {
 
     /**
      * Retourne vrai si le capteur PIR détecte un mouvement.
-     * @param pin broche numérique où est branché le capteur PIR
+     * Lecture analogique : environ 0 au repos, 834 à 1012 lors d'un mouvement
+     * (selon la tension d'alimentation). Seuil de détection : 400.
+     * @param pin broche analogique où est branché le capteur PIR
      */
     //% block="CAPTEUR PIR sur %pin"
     //% subcategory="Capteur"
-    //% pin.defl=DigitalPin.P8
+    //% pin.defl=AnalogPin.P2
     //% weight=80
-    export function pir(pin: DigitalPin): boolean {
-        return pins.digitalReadPin(pin) == 1
+    export function pir(pin: AnalogPin): boolean {
+        return pins.analogReadPin(pin) > 400
     }
 }

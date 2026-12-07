@@ -2,12 +2,12 @@
 //% subcategories='["Actionneur","Capteur"]'
 namespace rgbled {
 
-    let dataPin: DigitalPin = DigitalPin.P1
-    let clockPin: DigitalPin = DigitalPin.P0
+    let dataPin: DigitalPin = DigitalPin.P14
+    let clockPin: DigitalPin = DigitalPin.P8
 
     //% block="Configurer broches LED RGB CLOCK %clock DATA %data"
     //% subcategory="Actionneur"
-    //% clock.defl=DigitalPin.P0 data.defl=DigitalPin.P1
+    //% clock.defl=DigitalPin.P8 data.defl=DigitalPin.P14
     export function configure(clock: DigitalPin, data: DigitalPin): void {
         clockPin = clock
         dataPin = data

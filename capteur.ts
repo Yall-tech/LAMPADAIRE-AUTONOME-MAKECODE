@@ -8,7 +8,7 @@ namespace rgbled {
      */
     //% block="CAPTEUR DE LUMINOSITE sur %pin"
     //% subcategory="Capteur"
-    //% pin.defl=AnalogPin.P0
+    //% pin.defl=AnalogPin.P2
     //% weight=90
     export function luminosite(pin: AnalogPin): number {
         return pins.analogReadPin(pin)

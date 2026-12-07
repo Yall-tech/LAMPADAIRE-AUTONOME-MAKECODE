@@ -1,6 +1,6 @@
 {
   "name": "LAMPADAIRE AUTONOME",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lampadaire autonome pour micro:bit : module LED RGB Grove 104020048, capteur de luminosité Grove 1.3 et capteur PIR",
   "dependencies": {
     "core": "*"

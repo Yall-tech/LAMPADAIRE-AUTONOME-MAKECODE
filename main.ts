@@ -2,15 +2,15 @@
 //% subcategories='["Actionneur","Capteur"]'
 namespace rgbled {
 
-    // Broches inversées par rapport à la version précédente
-    let dataPin: DigitalPin = DigitalPin.P2
-    let clockPin: DigitalPin = DigitalPin.P1
+    let dataPin: DigitalPin = DigitalPin.P1
+    let clockPin: DigitalPin = DigitalPin.P0
 
     //% block="Configurer broches LED RGB CLOCK %clock DATA %data"
     //% subcategory="Actionneur"
+    //% clock.defl=DigitalPin.P0 data.defl=DigitalPin.P1
     export function configure(clock: DigitalPin, data: DigitalPin): void {
         clockPin = clock
-        dataPin = data       
+        dataPin = data
         pins.digitalWritePin(dataPin, 0)
         pins.digitalWritePin(clockPin, 0)
     }
@@ -28,6 +28,10 @@ namespace rgbled {
     //% subcategory="Actionneur"
     //% r.min=0 r.max=255 g.min=0 g.max=255 b.min=0 b.max=255
     export function setColor(r: number, g: number, b: number): void {
+
+        r = Math.constrain(r, 0, 255)
+        g = Math.constrain(g, 0, 255)
+        b = Math.constrain(b, 0, 255)
 
         let prefix = 0xC0
         prefix |= ((~b >> 6) & 0x03) << 4
